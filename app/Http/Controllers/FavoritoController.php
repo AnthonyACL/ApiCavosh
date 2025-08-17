@@ -13,25 +13,26 @@ class FavoritoController extends Controller
         $data = $request ->validated();
 
         DB::statement('CALL AgregarFavorito(?,?)',[
-            $data['iProducto'],
-            $data['iUsuario'],
-        ]);
+            $data['idUsuario'],
+            $data['idProducto'],
+]);
 
         return response()->json(['message' => 'Favorito agregado correctamente.']);
     }
 
-    public function listar(){
-        $favoritos = DB::select('CALL ListarFavoritos()');
+    public function listar($idUsuario){
+        $favoritos = DB::select('CALL ListarFavoritos(?)', [$idUsuario]);
 
         return response()->json($favoritos);
     }
+
 
     public function eliminar(EliminarFavoritoRequest $request){
         $data = $request ->validated();
 
         DB::statement('CALL EliminarFavorito(?,?)',[
-            $data['iProducto'],
-            $data['iUsuario'],
+            $data['idProducto'],
+            $data['idUsuario'],
         ]);
 
         return response()->json(['message' => 'Favorito eliminado correctamente.']);

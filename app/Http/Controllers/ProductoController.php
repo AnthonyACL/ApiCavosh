@@ -10,11 +10,11 @@ class ProductoController extends Controller
     public function listar(){
         $productos = DB::select('CALL ListarProductos()');
 
-        return response()->json(['message' => 'Productos obtenidos correctamente.']);
+        return response()->json($productos);
     }
 
-    public function obtener($iProducto){
-        $producto = DB::select('CALL ObtenerProducto(?)',[$iProducto]);
+    public function detalle($idProducto){
+        $producto = DB::select('CALL ObtenerProducto(?)',[$idProducto]);
 
         return response()->json($producto[0] ?? []);
     }
